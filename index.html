@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --ink: #1a1a18;
+      --paper: #f5f0e8;
+      --accent: #8b5e3c;
+      --rule: #c8bda8;
+      --faint: #9e9486;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 60px 24px;
+    }
+
+    /* Subtle paper texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 27px,
+          rgba(0,0,0,0.03) 28px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .name {
+      font-size: clamp(2.8rem, 7vw, 4.8rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--ink);
+    }
+
+    .name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .title-block {
+      text-align: right;
+    }
+
+    .title-block .role {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--faint);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .contact-line {
+      font-size: 0.85rem;
+      color: var(--faint);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .contact-line a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-line a:hover { text-decoration: underline; }
+
+    /* ── SECTION ── */
+    section {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    /* ── ABOUT ── */
+    .about-text {
+      font-size: 1.08rem;
+      font-weight: 300;
+      color: #3a3630;
+      max-width: 640px;
+      line-height: 1.8;
+    }
+
+    /* ── EXPERIENCE ── */
+    .entry {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 0 28px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry:last-child { border-bottom: none; }
+
+    .entry-meta {
+      padding-top: 2px;
+    }
+
+    .entry-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+      letter-spacing: 0.05em;
+    }
+
+    .entry-org {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    .entry-role {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .entry-desc {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: #4a453f;
+      line-height: 1.65;
+    }
+
+    .entry-desc li {
+      list-style: none;
+      padding-left: 1em;
+      position: relative;
+      margin-bottom: 3px;
+    }
+
+    .entry-desc li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--rule);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-group h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 8px;
+    }
+
+    .skill-group p {
+      font-size: 0.93rem;
+      font-weight: 300;
+      color: #3a3630;
+      line-height: 1.6;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-entry {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .edu-entry:last-child { border-bottom: none; }
+
+    .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .edu-school {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--faint);
+      white-space: nowrap;
+      margin-left: 20px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--faint);
+      letter-spacing: 0.1em;
+    }
+
+    .footer-tag {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      header { grid-template-columns: 1fr; }
+      .title-block { text-align: left; }
+      .entry { grid-template-columns: 1fr; gap: 6px; }
+      .entry-meta { display: flex; gap: 16px; align-items: baseline; }
+      .edu-entry { flex-direction: column; gap: 4px; }
+      .edu-year { margin-left: 0; }
+    }
+
+    /* Fade-in animation */
+    .page { animation: appear 0.8s ease both; }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <h1 class="name">Louise<br><em>Chen</em></h1>
+      <div class="title-block">
+        <span class="role">MBA Candidate · Project Manager</span>
+        <div class="contact-line">
+          Tainan, Taiwan<br>
+          <a href="mailto:louise@example.com">summer86730@gmail.com</a><br>
+          <a href="https://linkedin.com/in/louise" target="_blank">www.linkedin.com/in/louise-chen-5ab2a2188
+
+</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-label">Profile</div>
+      <p class="about-text">
+        MBA candidate at National Cheng Kung University researching Taiwan–Germany AI governance frameworks
+        and semiconductor policy. Experienced project manager at the Chinese Language Center, with a background
+        in cross-cultural program coordination, data-driven administration, and academic research design.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-label">Experience</div>
+
+      <div class="entry">
+        <div class="entry-meta">
+          <div class="entry-period">2021 — Present</div>
+          <div class="entry-org">NCKU · CLC</div>
+        </div>
+        <div>
+          <div class="entry-role">Project Manager</div>
+          <ul class="entry-desc">
+            <li>Oversee scholarship tracking and reporting for international student programs</li>
+            <li>Automate administrative workflows using Python and Excel pipelines</li>
+            <li>Coordinate cross-departmental communication for language center operations</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-meta">
+          <div class="entry-period">2019 — 2021</div>
+          <div class="entry-org">Previous Role</div>
+        </div>
+        <div>
+          <div class="entry-role">Research & Operations Associate</div>
+          <ul class="entry-desc">
+            <li>Conducted qualitative research and data analysis for organizational strategy</li>
+            <li>Produced stakeholder reports and policy briefings</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+
+    <section>
+      <div class="section-label">Education</div>
+
+      <div class="edu-entry">
+        <div>
+          <div class="edu-degree">Master of Business Administration</div>
+          <div class="edu-school">National Cheng Kung University, Tainan</div>
+        </div>
+        <div class="edu-year">2025 — present</div>
+      </div>
+
+      <div class="edu-entry">
+        <div>
+          <div class="edu-degree">Department of English, Bachelor of Arts</div>
+          <div class="edu-school">National University of Tainan</div>
+        </div>
+        <div class="edu-year">2015 — 2019</div>
+      </div>
+
+    </section>
+
+    <section>
+      <div class="section-label">Skills &amp; Expertise</div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Research</h4>
+          <p>AI Governance, Semiconductor Policy, Structural Topic Modeling, Qualitative Methods</p>
+        </div>
+        <div class="skill-group">
+          <h4>Technical</h4>
+          <p>Python, R, Excel Automation, PDF Pipelines, Google Colab</p>
+        </div>
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <p>Mandarin Chinese (Native), English (Fluent), German (Intermediate)</p>
+        </div>
+        <div class="skill-group">
+          <h4>Management</h4>
+          <p>Project Coordination, Cross-cultural Communication, Stakeholder Reporting</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-note">Updated April 2026</span>
+      <span class="footer-tag">Taiwan · Germany · AI Governance</span>
+    </footer>
+
+  </div>
+</body>
+</html>
